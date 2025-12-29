@@ -1,6 +1,5 @@
 const { Package } = require("../models/admin");
 
-// 1. Make sure the function names match EXACTLY
 const createPackage = async (req, res) => {
     try {
         const { title, duration, description, included, excluded, highlights, itinerary } = req.body;
@@ -31,6 +30,19 @@ const getAllPackages = async (req, res) => {
         res.status(500).json({ message: err.message });
     }
 };
+const deletePackage = async (req, res) => {
+    try {
+        const deletedPackage = await Package.findByIdAndDelete(req.params.id);
+        
+        if (!deletedPackage) {
+            return res.status(404).json({ message: "Package not found" });
+        }
+
+        res.status(200).json({ message: "Package deleted successfully" });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+};
 
 // 2. CRITICAL: Make sure these names match what you import in your routes!
-module.exports = { createPackage, getAllPackages };
+module.exports = { createPackage, getAllPackages,deletePackage };
