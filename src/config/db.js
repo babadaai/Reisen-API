@@ -3,7 +3,9 @@ require('dotenv').config();
 
  const connectDB=async()=>{
     try {
-            await  mongoose.connect(process.env.mongo_url)
+            await  mongoose.connect(process.env.mongo_url,{
+            serverSelectionTimeoutMS: 30000 
+        })
             console.log("database connected succesfully ")
 
     }

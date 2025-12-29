@@ -20,23 +20,23 @@ adminSchema.pre('save', async function (next) {
 })
 const faqSchema=new mongoose.Schema({
     title:{type:String,required:true,unique:true},
-    desciption:{type:String,required:true},
+    description:{type:String,required:true},
 
 },{timestamps:true})
 const packageSchema=new mongoose.Schema({
     title:{type:String,required:true},
     duration:{type:String,required:true},
-    desciption:{type:String,required:true},
-    include:[String],
-    exclude:[String],
-    Highlights:[String],
-    itenerary:[{
+    description:{type:String},
+    included:[String],
+    excluded:[String],
+    highlights:[String],
+    itinerary:[{
         day:{type:String,required:true},
         title:{type:String,required:true},
-        desciption:{type:String,required:true}
+        description:{type:String,required:true}
 
     }],
-    galler:[String],
+    gallery:[String],
     destination:{
         type:mongoose.Schema.Types.ObjectId,
         ref:'Destination'
@@ -44,9 +44,26 @@ const packageSchema=new mongoose.Schema({
 
 },{timestamps:true})
  
+const adventureSchema = new mongoose.Schema({
+    title: { type: String, required: true },
+    duration: { type: String, required: true },
+    description: { type: String, required: true },
+    included: [String],
+    excluded: [String],
+    highlights: [String],
+    itinerary: [{
+        day: { type: String, required: true },
+        title: { type: String, required: true },
+        description: { type: String, required: true }
+    }],
+    gallery: [String],
+    category: { type: String, default: 'Adventure' } // Helps distinguish from Packages
+}, { timestamps: true });
+
+const Adventure = mongoose.model("Adventure", adventureSchema);
 const Admin=mongoose.model("Admin",adminSchema)
 const FAQ=mongoose.model("FAQ",faqSchema)
 const Package=mongoose.model("Package",packageSchema)
 const Destination=mongoose.model("Destination",destinationSchema)
 
-module.exports={Admin,FAQ,Package,Destination}
+module.exports={Admin,FAQ,Package,Destination,Adventure}

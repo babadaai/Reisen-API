@@ -1,0 +1,9 @@
+Key,Value (Example Data),Type (Dropdown)
+title,Everest Base Camp Trek,Text
+duration,12 Days,Text
+description,An iconic trek to the foot of the world's highest peak.,Text
+highlights,"[""Lukla Flight"", ""Namche Bazaar"", ""Kalapathar View""]",Text
+included,"[""All permits"", ""Standard tea houses"", ""Expert Guide""]",Text
+excluded,"[""International flights"", ""Travel insurance"", ""Tips""]",Text
+itinerary,"[{""day"": 1, ""title"": ""Arrival"", ""description"": ""Airport pickup and hotel transfer""}, {""day"": 2, ""title"": ""Fly to Lukla"", ""description"": ""Morning flight and trek to Phakding""}]",Text
+gallery,(Click 'Select Files' and upload 2-3 images),File

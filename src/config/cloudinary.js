@@ -11,8 +11,8 @@ cloudinary.config({
 const storage= new CloudinaryStorage({
    cloudinary:cloudinary,
    params:{
-    folder:'home',
-    allowedFormat:['jpg','png','jpeg','webp'],
+    folder:'reisen_packages',
+    allowedFormats:['jpg','png','jpeg','webp'],
     transformation: [{ width: 1000, height: 1000, crop: 'limit' }]
    }
 
