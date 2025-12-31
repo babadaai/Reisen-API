@@ -1,4 +1,4 @@
-const { FAQ } = require("../models/admin");
+const { FAQ } = require("../models/faqSchema");
 
 // @desc    Create a new FAQ
 // @route   POST /api/v1/faq
