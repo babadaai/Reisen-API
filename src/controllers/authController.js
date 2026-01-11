@@ -1,4 +1,4 @@
-const {Admin}= require("../models/admin")
+const Admin= require("../models/admin")
 const mongoose=require("mongoose")
 const jwt =require("jsonwebtoken")
 const bcrypt=require('bcryptjs')

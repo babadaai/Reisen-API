@@ -1,4 +1,4 @@
-const { Destination } = require("../models/destinationSchema"); 
+const  Destination  = require("../models/destinationSchema"); 
 const createDestination = async (req, res) => {
   try {
     const { name } = req.body;

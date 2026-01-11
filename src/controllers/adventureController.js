@@ -1,4 +1,4 @@
-const { Adventure } = require("../models/adventureSchema");
+const  Adventure  = require("../models/adventureSchema");
 
 const createAdventure = async (req, res) => {
     try {

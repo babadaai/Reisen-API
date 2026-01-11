@@ -1,4 +1,4 @@
-const { Package } = require("../models/packageSchema");
+const  Package  = require("../models/packageSchema");
 
 const createPackage = async (req, res) => {
     try {
